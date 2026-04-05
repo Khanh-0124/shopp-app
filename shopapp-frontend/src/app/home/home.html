@@ -2,73 +2,74 @@
 
 <main class="home-modern-wrapper">
   <!-- HERO SECTION: STATIC POSITION WITH ANIMATED CONTENT -->
-  <section class="banner-carousel-wrapper mb-5 overflow-hidden position-relative" *ngIf="activeBanner()">
+  <section class="banner-carousel-wrapper mb-4 overflow-hidden position-relative" *ngIf="activeBanner()">
     <div class="hero-slide w-100">
-      <section class="hero-section position-relative overflow-hidden" style="min-height: 480px; background: #fff;">
-        <!-- Subtle Collection Gradient -->
-        <div class="collection-bg-glow"></div>
-
-        <!-- NEW DECORATIONS -->
-        <div class="hero-decorations">
-          <div class="pattern-dot"></div>
-          <div class="abstract-shape shape-1"></div>
-          <div class="abstract-shape shape-2"></div>
-          <div class="abstract-shape shape-3"></div>
-          
-          <div class="floating-decor decor-1"><i class="fa-solid fa-star"></i></div>
-          <div class="floating-decor decor-2"><i class="fa-solid fa-sparkles"></i></div>
-          <div class="floating-decor decor-3"><i class="fa-solid fa-circle-nodes"></i></div>
+      <!-- FLOATING STELLAR DECORATIONS (LEFT-CONCENTRATED) -->
+      <div class="banner-stellar-elements">
+        <div class="stellar-icon s-1"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-2"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-3"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="stellar-icon s-4"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-5"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-6"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="stellar-icon s-7"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-8"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-9"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="stellar-icon s-10">
+          <div class="shimmer-dot"></div>
         </div>
+        <div class="stellar-icon s-11"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-12"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="stellar-icon s-13"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-14"><i class="fa-solid fa-star"></i></div>
+        <div class="stellar-icon s-15"><i class="fa-solid fa-sparkles"></i></div>
+      </div>
 
+      <section class="hero-section position-relative overflow-hidden" style="min-height: 620px;">
         <div class="container position-relative z-1 h-100">
-          <div class="row align-items-center justify-content-between h-100 py-4">
+          <div class="row align-items-center justify-content-between h-100 py-4 flex-column-reverse flex-lg-row">
             <!-- Animated Text Content -->
-            <div class="col-lg-5 mb-4 mb-lg-0 text-center text-lg-start animate-fade-in-left">
-              <div class="collection-label mb-2">
-                <span class="line"></span>
-                <span class="text fw-800">DISCOVER COLLECTION</span>
+            <div class="col-lg-5 mt-5 mt-lg-0 text-center text-lg-start animate-fade-in-left">
+              <div class="collection-label mb-3 mx-auto mx-lg-0">
+                <span class="text fw-800">KHÁM PHÁ SẢN PHẨM BÊN DƯỚI</span>
               </div>
-              <h1 class="collection-title-compact fw-1000 text-dark mb-3 tracking-tight">
+              <h1 class="collection-title-compact fw-1000 mb-3 tracking-tight" style="font-size: 3.8rem;">
                 {{ activeBanner().title }}
               </h1>
-              <p class="collection-desc-compact lead text-secondary mb-4 opacity-75">
+              <p class="collection-desc-compact lead text-secondary mb-4 opacity-75 mx-auto mx-lg-0"
+                style="font-size: 1.2rem;">
                 {{ activeBanner().sub_title }}
               </p>
               <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                <button class="btn btn-collection rounded-pill px-4 py-2 small fw-bold"
+                <button
+                  class="btn btn-collection px-4 py-3 rounded-pill fw-700 shadow-brand d-flex align-items-center gap-2"
                   (click)="scrollToProducts()">
-                  KHÁM PHÁ <i class="fa-solid fa-chevron-right ms-2 mt-1"></i>
+                  XEM SẢN PHẨM <i class="fa-solid fa-arrow-right-long fs-5"></i>
                 </button>
-                <a href="https://zalo.me/0336969201" target="_blank"
-                  class="btn btn-zalo-outline rounded-pill px-3 py-2 small d-inline-flex align-items-center text-decoration-none">
-                  <img src="/icons/zalo.svg" alt="Zalo" style="width: 18px; height: 18px; margin-right: 8px;">
-                  <span class="fw-700">033.6969.201</span>
-                </a>
+                <button class="btn btn-zalo-outline px-4 py-3 rounded-pill fw-700 d-flex align-items-center gap-2">
+                  TƯ VẤN ZALO <i class="fa-solid fa-comments"></i>
+                </button>
               </div>
             </div>
 
-            <!-- Animated Image Viewport (Balloon Float) -->
-            <div class="col-lg-6">
-              <div class="banner-stack-visualizer position-relative">
-                
-                <!-- Wrapper for floating elements -->
+            <!-- Floating Visualizer Container -->
+            <div class="col-lg-7 position-relative banner-stack-visualizer-col">
+              <div class="banner-stack-visualizer mx-auto" style="height: 620px;">
                 <div class="floating-photo-stack animate-balloon-float">
-                  <!-- Phantom Image Layer (Next in line) -->
-                  <div class="next-phantom-layer shadow-lg" *ngIf="banners().length > 1">
-                    <img [src]="getImageUrl(banners()[(currentIndex() + 1) % banners().length].image_url)" 
-                         class="w-100 h-100 object-fit-cover" 
-                         (error)="$event.target.src='https://images.unsplash.com/photo-1513519245088-0e12902e35ca?q=80&w=2000'">
-                  </div>
+                  <div class="photo-frame-group">
 
-                  <!-- Active Viewport -->
-                  <div class="banner-image-viewport shadow-2xl rounded-5 overflow-hidden position-relative">
-                    <img [src]="getImageUrl(activeBanner().image_url)" 
-                         class="w-100 h-100 object-fit-cover" 
-                         alt="Featured"
-                       (error)="$event.target.src='https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=2000'">
+                    <!-- Phantom Image Layer (Next in line) -->
+                    <div class="next-phantom-layer shadow-lg" *ngIf="banners().length > 1">
+                      <img [src]="getImageUrl(banners()[(currentIndex() + 1) % banners().length].image_url)"
+                        class="w-100 h-100 object-fit-cover"
+                        (error)="$event.target.src='https://images.unsplash.com/photo-1513519245088-0e12902e35ca?q=80&w=2000'">
+                    </div>
 
-                    <div class="exclusive-chip rounded-pill px-3 py-2 small fw-bold">
-                       <i class="fa-solid fa-crown me-1"></i>PREMIUM
+                    <!-- Active Viewport -->
+                    <div class="banner-image-viewport shadow-2xl rounded-5 overflow-hidden position-relative">
+                      <img [src]="getImageUrl(activeBanner().image_url)" class="w-100 h-100 object-fit-cover"
+                        alt="Featured"
+                        (error)="$event.target.src='https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=2000'">
                     </div>
                   </div>
                 </div>
@@ -77,6 +78,15 @@
                 <div class="banner-floating-shadow"></div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- SCROLL DOWN INDICATOR (FIXED VISIBILITY) -->
+        <div class="scroll-down-indicator" *ngIf="showScrollIndicator()" (click)="scrollToProducts()">
+          <span class="scroll-text">XEM SẢN PHẨM</span>
+          <div class="scroller-group">
+            <i class="fa-solid fa-chevron-down pulsate-icon p-1"></i>
+            <i class="fa-solid fa-chevron-down pulsate-icon p-2"></i>
           </div>
         </div>
       </section>
@@ -155,15 +165,12 @@
               [alt]="product.name">
 
             <!-- Badges & actions -->
-            <div class="status-badge bg-white shadow-sm fw-bold">Best Seller</div>
-            <button class="btn-wishlist shadow-sm"><i class="fa-regular fa-heart"></i></button>
 
             <div class="media-overlay">
               <button class="btn-quick-add fw-bold shadow-lg">Chi tiết</button>
             </div>
           </div>
           <div class="p-3 pt-0">
-            <div class="text-muted small mb-1">{{ product.category_name || 'Khung Ảnh' }}</div>
             <h6 class="fw-800 text-dark mb-2 text-truncate">{{ product.name }}</h6>
             <div class="d-flex align-items-center justify-content-between">
               <span class="text-indigo fw-800 fs-5">{{ product.price | currency:'VND':'symbol':'1.0-0' }}</span>

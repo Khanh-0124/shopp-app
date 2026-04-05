@@ -1,24 +1,24 @@
-<div class="main-header-wrapper shadow-sm">
+<div class="main-header-wrapper stick-top shadow-glass">
     <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-dark bg-transparent py-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-2 lh-1 text-center">
             <div class="container-fluid p-0">
                 <!-- Mobile Menu Button (Left) -->
                 <button class="navbar-toggler d-lg-none border-0 shadow-none ps-0" type="button" (click)="toggleDrawer(true)">
-                   <i class="fa-solid fa-bars-staggered fs-3"></i>
+                   <i class="fa-solid fa-bars-staggered fs-3 text-dark"></i>
                 </button>
 
-                <a class="navbar-brand fs-2 mx-auto mx-lg-0" routerLink="/home">
-                    <i class="fa-solid fa-house"></i>
+                <a class="navbar-brand fs-2 mx-auto mx-lg-0 fw-1000 tracking-tight" routerLink="/home">
+                    <span class="text-indigo">K</span>HANH <i class="fa-solid fa-star small text-amber pulse-soft"></i>
                 </a>
 
                 <!-- DESKTOP MENU (HIDDEN ON MOBILE) -->
                 <div class="collapse navbar-collapse d-none d-lg-block" id="navbarContent">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-4 align-items-center">
-                        <li class="nav-item position-relative">
-                           <div class="search-box-header d-flex align-items-center bg-white bg-opacity-10 border border-white border-opacity-25 rounded-pill px-3 py-1 shadow-sm">
-                               <i class="fa-solid fa-magnifying-glass text-white opacity-50 small me-2"></i>
-                               <input type="text" class="form-control form-control-sm border-0 bg-transparent text-white shadow-none ps-0" 
-                                      placeholder="Tìm sản phẩm..." style="width: 180px; font-size: 0.85rem;"
+                        <li class="nav-item position-relative d-none d-xl-block">
+                           <div class="search-box-header d-flex align-items-center bg-slate-50 border border-slate-200 rounded-pill px-3 py-2 shadow-inner-soft">
+                               <i class="fa-solid fa-magnifying-glass text-slate-400 small me-2"></i>
+                               <input type="text" class="form-control form-control-sm border-0 bg-transparent text-slate-700 shadow-none ps-0" 
+                                      placeholder="Bạn đang tìm gì?..." style="width: 220px; font-size: 0.9rem;"
                                       [ngModel]="keyword()" (ngModelChange)="onKeywordChange($event)" (keyup.enter)="onSearch()"
                                       (blur)="searchSuggestions.set([])">
                            </div>
@@ -58,13 +58,13 @@
 
                 <!-- MOBILE ACTION ICONS (RIGHT) -->
                 <div class="d-flex d-lg-none gap-3">
-                   <a class="nav-link text-white position-relative" routerLink="/order">
+                   <a class="nav-link text-dark position-relative" routerLink="/order">
                       <i class="fa-solid fa-receipt fs-4"></i>
-                      <span *ngIf="totalOrderItems() > 0" class="position-absolute translate-middle badge rounded-pill bg-danger" 
+                      <span *ngIf="totalOrderItems() > 0" class="position-absolute translate-middle badge rounded-pill bg-danger shadow-sm" 
                             style="top: 0; left: 100%; font-size: 0.6rem;">{{ totalOrderItems() }}</span>
                    </a>
-                   <a class="nav-link text-white" (click)="navigateToProfile()">
-                      <i class="fa-solid fa-user fs-4"></i>
+                   <a class="nav-link text-dark" (click)="navigateToProfile()">
+                      <i class="fa-solid fa-user-circle fs-4"></i>
                    </a>
                 </div>
             </div>

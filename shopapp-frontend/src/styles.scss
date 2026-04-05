@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #ffffff; // Trở lại nền sáng rực rỡ
+  color: #1e293b; // Chữ sẫm màu
+  cursor: auto !important; // Khôi phục con trỏ mặc định
+
+  // PREMIUM GOLDEN BLOOM GRADIENTS (MÀU VÀNG NHẠT TRẮNG - SIÊU NHẠT)
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(254, 240, 138, 0.08) 0px, transparent 55%), // Chỉ còn một chút ánh vàng
+    radial-gradient(at 100% 0%, rgba(255, 255, 255, 1) 0px, transparent 50%),   
+    radial-gradient(at 100% 100%, rgba(253, 230, 138, 0.05) 0px, transparent 60%), // Ánh hổ phách siêu mờ
+    radial-gradient(at 0% 100%, rgba(255, 255, 255, 1) 0px, transparent 55%);
+  background-attachment: fixed;
+  background-size: 100% 100%;
+
+  // Khôi phục con trỏ cho cả link và button
+  a, button, select, input, .cat-pill, .glass-product-card {
+    cursor: pointer !important;
+  }
+}
+
+.home-modern-wrapper {
+  background: transparent;
+  min-height: 100vh;
+}

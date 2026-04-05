@@ -1,132 +1,143 @@
 .main-header-wrapper {
-    background: #0f172a; // Deep Slate/Indigo for premium contrast
-    border-bottom: 2px solid rgba(99, 102, 241, 0.2); 
-    position: relative;
-    z-index: 1000;
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+
+  &.shadow-glass {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  }
 }
 
 .navbar-brand {
-    font-weight: 800;
-    letter-spacing: 1px;
-    padding: 0;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  .text-indigo { color: #4f46e5; }
+  .text-amber { color: #f59e0b; }
+  
+  .pulse-soft {
+    display: inline-block;
+    animation: brandingPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes brandingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
 }
 
 .nav-link {
-    color: #adb2cb !important;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-    width: fit-content;
-}
+  color: #475569 !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.9rem;
+  transition: all 0.3s;
+  position: relative;
+  
+  &:hover, &.active {
+    color: #4f46e5 !important;
+    transform: translateY(-1px);
+  }
 
-.nav-link:hover,
-.nav-link.active,
-.show > .nav-link {
-    color: #fff !important;
-    transform: translateY(-2px);
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
-}
-
-.nav-link::after {
-    display: none !important;
-}
-
-.nav-link-indicator {
+  &::after {
+    content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 2px;
-    background: #fff;
+    background: #4f46e5;
     transition: width 0.3s ease;
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-}
+    border-radius: 2px;
+  }
 
-.nav-link:hover .nav-link-indicator,
-.nav-link.active .nav-link-indicator {
-    width: 100%;
-}
-
-.navbar-nav {
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.navbar-toggler {
-    border-color: rgba(255, 255, 255, 0.1);
+  &:hover::after, &.active::after {
+    width: 20px;
+  }
 }
 
 .search-box-header {
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    
-    &:focus-within {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.5);
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
-    }
+  background: #f1f5f9;
+  border-radius: 50px;
+  border: 1px solid #e2e8f0 !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 350px;
+  height: 38px;
+  display: flex;
+  align-items: center;
 
-    input::placeholder {
-        color: rgba(255, 255, 255, 0.5);
-    }
+  &:focus-within {
+    background: white;
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.12);
+    border-color: #c7d2fe !important;
+    width: 450px;
+  }
+
+  i { font-size: 0.85rem; margin-left: 16px; }
+  input { 
+    font-size: 0.95rem !important; 
+    font-weight: 500;
+  }
+  input::placeholder { color: #94a3b8; }
 }
 
-.cursor-pointer {
-    cursor: pointer;
-}
-
-.hover-bg-light:hover {
-    background-color: #f1f5f9;
-}
-
-// APP DRAWER MOBILE
+// Drawer & Overlay Fixes
 .drawer-overlay {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.6);
+    inset: 0;
     backdrop-filter: blur(4px);
-    z-index: 1050;
+    background: rgba(15, 23, 42, 0.3);
+    z-index: 1040;
     opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    &.show { opacity: 1; visibility: visible; }
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    &.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }
 
 .app-drawer {
     position: fixed;
-    top: 0; left: -280px; width: 280px; height: 100%;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
     background: white;
-    z-index: 1100;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    flex-direction: column;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.1);
+
+    &.show {
+        transform: translateX(0);
+    }
     
-    &.show { left: 0; }
+    .drawer-header {
+        background: #f8fafc !important;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b !important;
+    }
 
-    .drawer-nav-list li a {
+    .drawer-nav-list a {
         transition: all 0.2s;
-        &:active { background: #f1f5f9; }
-        i { width: 24px; text-align: center; }
-    }
-
-    .text-indigo { color: #6366f1; }
-    .fw-700 { font-weight: 700; }
-    .fw-800 { font-weight: 800; }
-}
-
-.search-box-drawer {
-    input::placeholder { color: #94a3b8; }
-}
-
-.shadow-2xl {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-}
-
-@media (max-width: 991px) {
-    .main-header-wrapper {
-        border: none;
+        &:hover {
+            background: #f1f5f9;
+            padding-left: 1.8rem !important;
+            color: #4f46e5 !important;
+        }
     }
 }
+
+.hover-bg-light:hover {
+    background-color: #f8fafc;
+}
+
+.text-indigo { color: #4f46e5 !important; }
+.fw-1000 { font-weight: 1000; }

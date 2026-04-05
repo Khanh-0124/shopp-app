@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject, signal, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal, effect, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
@@ -27,6 +27,7 @@ export class Home implements OnInit, OnDestroy {
   currentPage = signal<number>(0);
   keyword = signal<string>('');
   categoryId = signal<number>(0);
+  showScrollIndicator = signal<boolean>(true); // Scroll Indicator visibility state
 
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
@@ -171,9 +172,21 @@ export class Home implements OnInit, OnDestroy {
   }
 
   scrollToProducts() {
+    this.showScrollIndicator.set(false); // Hide on click
     const productElement = document.getElementById('product-list');
     if (productElement) {
       productElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    // Hide when scrolling down past 50px
+    if (window.pageYOffset > 50) {
+      this.showScrollIndicator.set(false);
+    } else if (window.pageYOffset < 10) {
+      // Optional: show again when back at top if not clicked
+      // this.showScrollIndicator.set(true); 
     }
   }
 }

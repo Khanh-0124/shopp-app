@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, HostListener } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LoadingComponent } from './loading/loading';
 import { ToastComponent } from './shared/toast/toast';
+import { CommonModule } from '@angular/common'; // Fix lint error
 
 @Component({
   selector: 'app-root',
@@ -10,6 +11,7 @@ import { ToastComponent } from './shared/toast/toast';
     RouterOutlet,
     LoadingComponent,
     ToastComponent,
+    CommonModule, // To use ngFor
   ],
   template: `
     <app-loading></app-loading>
@@ -18,6 +20,7 @@ import { ToastComponent } from './shared/toast/toast';
     
     <!-- Floating Contact Buttons -->
     <div class="floating-contact-wrapper">
+      <!-- ... (rest of template) ... -->
       <!-- Phone/Hotline Button -->
       <a href="tel:0336969201" class="contact-floating-item phone-floating">
         <div class="contact-tooltip">Gọi hotline</div>
