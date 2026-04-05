@@ -32,6 +32,11 @@ public class JwtTokenFilter extends OncePerRequestFilter{
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain filterChain)
             throws ServletException, IOException {
+        if (request.getMethod().equalsIgnoreCase("OPTIONS")
+                || request.getRequestURI().contains("/products/uploads")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
         try {
             if(isBypassToken(request)) {
                 filterChain.doFilter(request, response); //enable bypass

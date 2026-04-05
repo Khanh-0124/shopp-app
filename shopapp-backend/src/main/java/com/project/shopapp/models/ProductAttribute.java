@@ -1,5 +1,6 @@
 package com.project.shopapp.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,6 +23,7 @@ public class ProductAttribute {
         name = "product_id",
         foreignKey = @ForeignKey(ConstraintMode.NO_CONSTRAINT) // Tránh lỗi FK errno 150
     )
+    @JsonIgnore
     private Product product;
 
     @Column(name = "name", nullable = false)

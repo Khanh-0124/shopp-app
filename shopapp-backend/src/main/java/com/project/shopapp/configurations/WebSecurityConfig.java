@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 
@@ -28,10 +27,12 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(csrf -> csrf.disable())
                 .addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(requests -> {
                     requests
+                            .requestMatchers(OPTIONS, "/**").permitAll()
+                            .requestMatchers(POST, "/api/v1/products/uploads/**").permitAll()
                             .requestMatchers(GET, "/api/v1/products/**").permitAll()
                             .requestMatchers(GET, "/api/v1/categories/**").permitAll()
                             .requestMatchers(GET, "/api/v1/banners/**").permitAll()
@@ -45,7 +46,9 @@ public class WebSecurityConfig {
                             .requestMatchers(PUT, String.format("/%s/categories/**", apiPrefix)).hasAnyRole(Role.ADMIN)
                             .requestMatchers(DELETE, String.format("/%s/categories/**", apiPrefix)).hasAnyRole(Role.ADMIN)
 
-                            .requestMatchers(POST, String.format("/%s/products**", apiPrefix)).hasAnyRole(Role.ADMIN)
+                            .requestMatchers(POST, String.format("/%s/products/uploads/**", apiPrefix)).permitAll()
+                            .requestMatchers(POST, String.format("/%s/products/**", apiPrefix)).hasAnyRole(Role.ADMIN)
+                            .requestMatchers(POST, String.format("/%s/products", apiPrefix)).hasAnyRole(Role.ADMIN)
                             .requestMatchers(PUT, String.format("/%s/products/**", apiPrefix)).hasAnyRole(Role.ADMIN)
                             .requestMatchers(DELETE, String.format("/%s/products/**", apiPrefix)).hasAnyRole(Role.ADMIN)
 

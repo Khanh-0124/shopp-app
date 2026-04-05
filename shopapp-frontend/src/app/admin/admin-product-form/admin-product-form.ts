@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, inject, signal, ViewChild, ElementRef, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -283,12 +283,16 @@ import { CurrencyFormatDirective } from '../../directives/currency-format.direct
                    
                    <div class="d-flex flex-wrap gap-4">
                       @for (img of existingImages; let i = $index; track img.id) {
-                      <div class="image-manage-card" 
-                           [class.is-primary]="productData.thumbnail === img.image_url"
-                           draggable="true" 
-                           (dragstart)="onDragStart(i)" 
-                           (dragover)="onDragOver($event)" 
-                           (drop)="onDrop($event, i)">
+                       <div class="image-manage-card" 
+                            [class.is-primary]="productData.thumbnail === img.image_url"
+                            [class.is-dragging]="draggedIndex === i"
+                            [class.is-dragover]="dragoverIndex === i"
+                            draggable="true" 
+                            (dragstart)="onDragStart(i)" 
+                            (dragend)="onDragEnd()"
+                            (dragover)="onDragOver($event, i)" 
+                            (dragleave)="onDragLeave()"
+                            (drop)="onDrop($event, i)">
                          
                          <img [src]="getImageUrl(img.image_url)" class="img-fluid object-fit-cover rounded-4 shadow-sm">
                          
@@ -499,6 +503,19 @@ import { CurrencyFormatDirective } from '../../directives/currency-format.direct
     }
     .btn-delete-full:hover { background: #dc2626; transform: translateY(-1px); }
 
+     .image-manage-card.is-dragging {
+        opacity: 0.4;
+        transform: scale(0.9);
+        border: 2px dashed #6366f1;
+     }
+
+     .image-manage-card.is-dragover {
+        transform: scale(1.05);
+        border: 2px solid #6366f1;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        z-index: 20;
+     }
+
     .primary-tag, .pos-tag, .file-tag {
        position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
        color: white; font-size: 0.6rem; font-weight: 800;
@@ -583,17 +600,20 @@ export class AdminProductFormComponent implements OnInit {
    private productService = inject(ProductService);
    private userService = inject(UserService);
    private categoryService = inject(CategoryService);
+   private cdr = inject(ChangeDetectorRef);
 
    @ViewChild('editorRef') editorRef!: ElementRef;
 
    ngOnInit() {
-      this.loadCategories();
-      const id = this.route.snapshot.paramMap.get('id');
-      if (id) {
-         this.isEditMode.set(true);
-         this.productId.set(Number(id));
-         this.loadProduct(Number(id));
-      }
+      // Load categories first, then load product if needed to ensure dropdown is sync
+      this.loadCategories(() => {
+         const id = this.route.snapshot.paramMap.get('id');
+         if (id) {
+            this.isEditMode.set(true);
+            this.productId.set(Number(id));
+            this.loadProduct(Number(id));
+         }
+      });
    }
 
    // --- Classification Methods ---
@@ -695,14 +715,36 @@ export class AdminProductFormComponent implements OnInit {
    }
 
    draggedIndex: number | null = null;
-   onDragStart(index: number) { this.draggedIndex = index; }
-   onDragOver(event: Event) { event.preventDefault(); }
+   dragoverIndex: number | null = null;
+   
+   onDragStart(index: number) { 
+      this.draggedIndex = index; 
+   }
+   
+   onDragEnd() {
+      this.draggedIndex = null;
+      this.dragoverIndex = null;
+   }
+
+   onDragOver(event: Event, index: number) { 
+      event.preventDefault(); 
+      this.dragoverIndex = index;
+   }
+
+   onDragLeave() {
+      this.dragoverIndex = null;
+   }
+
    onDrop(event: Event, targetIndex: number) {
       event.preventDefault();
-      if (this.draggedIndex === null || this.draggedIndex === targetIndex) return;
+      if (this.draggedIndex === null || this.draggedIndex === targetIndex) {
+         this.onDragEnd();
+         return;
+      }
       const movedItem = this.existingImages.splice(this.draggedIndex, 1)[0];
       this.existingImages.splice(targetIndex, 0, movedItem);
-      this.draggedIndex = null;
+      this.onDragEnd();
+      this.cdr.detectChanges();
    }
 
    moveToFront(index: number) {
@@ -742,10 +784,17 @@ export class AdminProductFormComponent implements OnInit {
       return `${environment.apiBaseUrl}/products/images/${thumbnail}`;
    }
 
-   loadCategories() {
+   loadCategories(callback?: () => void) {
       this.categoryService.getCategories().subscribe({
-         next: (res) => this.categories.set(res),
-         error: (err) => this.toastService.error('Lỗi tải danh mục: ' + err.message)
+         next: (res) => {
+            this.categories.set(res);
+            if (callback) callback();
+            this.cdr.detectChanges();
+         },
+         error: (err) => {
+            this.toastService.error('Lỗi tải danh mục: ' + err.message);
+            if (callback) callback();
+         }
       });
    }
 
@@ -784,7 +833,12 @@ export class AdminProductFormComponent implements OnInit {
                if (this.editorRef) {
                   this.editorRef.nativeElement.innerHTML = res.description || '';
                }
+               // Force Angular to fill the data to the inputs immediately
+               this.cdr.detectChanges();
             }, 0);
+            
+            // Initial call to update model to UI
+            this.cdr.detectChanges();
          },
          error: (err) => this.toastService.error('Lỗi tải sản phẩm: ' + err.message)
       });

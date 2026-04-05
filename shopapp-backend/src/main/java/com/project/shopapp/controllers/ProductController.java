@@ -81,7 +81,7 @@ public class ProductController {
     @PostMapping(value = "uploads/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> uploadImages(
             @PathVariable("id") Long productId,
-            @ModelAttribute("files") List<MultipartFile> files
+            @RequestParam("files") List<MultipartFile> files
     ){
         try {
             Product existingProduct = productService.getProductById(productId);
