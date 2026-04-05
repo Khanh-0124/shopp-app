@@ -79,7 +79,7 @@ public class JwtTokenFilter extends OncePerRequestFilter{
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/users/register", apiPrefix), "POST")
         );
 
-        String requestPath = request.getServletPath();
+        String requestPath = request.getRequestURI();
         String method = request.getMethod();
 
         if (requestPath.contains("/images")) {
