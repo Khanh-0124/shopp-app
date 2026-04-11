@@ -20,4 +20,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             "o.note LIKE %:keyword% OR " +
             "o.email LIKE %:keyword%)")
     Page<Order> findByKeyword(String keyword, Pageable pageable);
+
+    long countByStatusAndActiveTrue(String status);
 }

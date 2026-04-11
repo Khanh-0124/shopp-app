@@ -36,6 +36,12 @@ export class OrdersService {
     });
   }
 
+  getOrderItems(orderId: number): Observable<any> {
+    return this.http.get(`${this.apiBaseUrl}/order_details/order/${orderId}`, {
+      headers: this.getHeaders()
+    });
+  }
+
   updateOrderStatus(orderId: number, orderData: any): Observable<any> {
     return this.http.put(`${this.apiBaseUrl}/orders/${orderId}`, orderData, {
       headers: this.getHeaders()
@@ -44,6 +50,18 @@ export class OrdersService {
 
   deleteOrder(orderId: number): Observable<any> {
     return this.http.delete(`${this.apiBaseUrl}/orders/${orderId}`, {
+      headers: this.getHeaders()
+    });
+  }
+
+  placeOrder(orderData: any): Observable<any> {
+    return this.http.post(`${this.apiBaseUrl}/orders`, orderData, {
+      headers: this.getHeaders()
+    });
+  }
+
+  countPendingOrders(): Observable<number> {
+    return this.http.get<number>(`${this.apiBaseUrl}/orders/count-pending`, {
       headers: this.getHeaders()
     });
   }

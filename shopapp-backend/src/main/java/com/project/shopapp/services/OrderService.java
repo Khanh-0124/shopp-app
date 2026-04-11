@@ -76,6 +76,14 @@ public class OrderService implements IOrderService{
             orderDetail.setNumberOfProducts(quantity);
             // Các trường khác của OrderDetail nếu cần
             orderDetail.setPrice(product.getPrice());
+            
+            // Tính toán total_money một cách tường minh
+            Float price = product.getPrice();
+            if (price != null) {
+                orderDetail.setTotalMoney(price * (float)quantity);
+            } else {
+                orderDetail.setTotalMoney(0f); // Hoặc ném lỗi nếu giá bắt buộc
+            }
 
             // Thêm OrderDetail vào danh sách
             orderDetails.add(orderDetail);
@@ -101,7 +109,7 @@ public class OrderService implements IOrderService{
                 new DataNotFoundException("Cannot find order with id: " + id));
         User existingUser = userRepository.findById(
                 orderDTO.getUserId()).orElseThrow(() ->
-                new DataNotFoundException("Cannot find user with id: " + id));
+                new DataNotFoundException("Cannot find user with id: " + orderDTO.getUserId()));
         // Tạo một luồng bảng ánh xạ riêng để kiểm soát việc ánh xạ
         modelMapper.typeMap(OrderDTO.class, Order.class)
                 .addMappings(mapper -> mapper.skip(Order::setId));
@@ -130,5 +138,10 @@ public class OrderService implements IOrderService{
     @Override
     public Page<Order> getOrdersByKeyword(String keyword, Pageable pageable) {
         return orderRepository.findByKeyword(keyword, pageable);
+    }
+
+    @Override
+    public long countByStatus(String status) {
+        return orderRepository.countByStatusAndActiveTrue(status);
     }
 }

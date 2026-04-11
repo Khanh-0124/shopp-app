@@ -10,22 +10,26 @@
         <div class="col-lg-5">
             <div class="order-card p-4 rounded-4 shadow-sm h-100">
                 <h2 class="h4 fw-bold mb-4 text-primary">Thông tin người nhận</h2>
-                <form>
+                <form [formGroup]="orderForm">
                     <div class="mb-3">
                         <label for="name" class="form-label text-muted small fw-bold">Họ và tên</label>
-                        <input type="text" class="form-control rounded-3" id="name" placeholder="Nhập họ tên...">
+                        <input type="text" class="form-control rounded-3" id="name" formControlName="fullname" placeholder="Nhập họ tên...">
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label text-muted small fw-bold">Email</label>
-                        <input type="email" class="form-control rounded-3" id="email" placeholder="example@gmail.com">
+                        <input type="email" class="form-control rounded-3" id="email" formControlName="email" placeholder="example@gmail.com">
                     </div>
                     <div class="mb-3">
                         <label for="phone" class="form-label text-muted small fw-bold">Số điện thoại</label>
-                        <input type="text" class="form-control rounded-3" id="phone" placeholder="0xxx...">
+                        <input type="text" class="form-control rounded-3" id="phone" formControlName="phone_number" placeholder="0xxx...">
                     </div>
                     <div class="mb-3">
                         <label for="address" class="form-label text-muted small fw-bold">Địa chỉ</label>
-                        <textarea class="form-control rounded-3" id="address" rows="3" placeholder="Địa chỉ giao hàng..."></textarea>
+                        <textarea class="form-control rounded-3" id="address" formControlName="address" rows="3" placeholder="Địa chỉ giao hàng..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="note" class="form-label text-muted small fw-bold">Ghi chú</label>
+                        <input type="text" class="form-control rounded-3" id="note" formControlName="note" placeholder="Ghi chú đơn hàng...">
                     </div>
                 </form>
             </div>
@@ -87,7 +91,8 @@
                     </div>
                     
                     <button class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm" 
-                            [disabled]="orderItems().length === 0"
+                            [disabled]="orderItems().length === 0 || orderForm.invalid"
+                            (click)="placeOrder()"
                             style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none;">
                         <i class="fa-solid fa-paper-plane me-2"></i> GỬI CHO SHOP
                     </button>

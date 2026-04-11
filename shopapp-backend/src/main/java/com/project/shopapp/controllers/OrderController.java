@@ -105,4 +105,10 @@ public class OrderController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    @GetMapping("/count-pending")
+    public ResponseEntity<Long> countPendingOrders() {
+        long count = orderService.countByStatus("pending");
+        return ResponseEntity.ok(count);
+    }
 }

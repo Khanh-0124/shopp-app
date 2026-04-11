@@ -53,6 +53,9 @@ public class OrderDTO {
     @JsonProperty("payment_method")
     private String paymentMethod;
 
+    @JsonProperty("status")
+    private String status;
+
     @JsonProperty("cart_items")
     private List<CartItemDTO> cartItems;
 

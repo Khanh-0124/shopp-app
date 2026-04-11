@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { RouterOutlet, Router, RouterModule } from '@angular/router';
 import { UserService } from '../../service/user.service';
+import { OrdersService } from '../../service/orders.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -40,9 +41,16 @@ import { CommonModule } from '@angular/common';
               </a>
             </li>
             <li>
-              <a routerLink="/admin/orders" routerLinkActive="active" class="nav-link py-3 px-4 d-flex align-items-center">
-                <i class="fa-solid fa-receipt me-3 fs-5"></i>
-                <span>Đơn hàng</span>
+              <a routerLink="/admin/orders" routerLinkActive="active" class="nav-link py-3 px-4 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                  <i class="fa-solid fa-receipt me-3 fs-5"></i>
+                  <span>Đơn hàng</span>
+                </div>
+                @if (pendingOrdersCount() > 0) {
+                  <span class="badge rounded-pill bg-danger" style="font-size: 10px; padding: 5px 8px;">
+                    {{ pendingOrdersCount() }}
+                  </span>
+                }
               </a>
             </li>
           </ul>
@@ -80,12 +88,6 @@ import { CommonModule } from '@angular/common';
           </div>
           
           <div class="header-right d-flex align-items-center gap-3">
-             <button class="btn-icon rounded-circle position-relative">
-                <i class="fa-regular fa-bell"></i>
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-2 border-white" style="font-size: 8px;">
-                  3
-                </span>
-             </button>
              <div class="v-divider"></div>
              <div class="d-flex align-items-center cursor-pointer">
                 <span class="me-3 fw-semibold text-dark d-none d-sm-inline">Admin User</span>
@@ -297,9 +299,38 @@ import { CommonModule } from '@angular/common';
     }
   `]
 })
-export class AdminLayoutComponent {
+export class AdminLayoutComponent implements OnInit, OnDestroy {
   private userService = inject(UserService);
+  private ordersService = inject(OrdersService);
   private router = inject(Router);
+
+  pendingOrdersCount = signal<number>(0);
+  private intervalId: any;
+
+  ngOnInit() {
+    this.getPendingOrdersCount();
+    // Tự động cập nhật mỗi 30 giây để lấy đơn hàng mới từ user
+    this.intervalId = setInterval(() => {
+      this.getPendingOrdersCount();
+    }, 30000);
+  }
+
+  ngOnDestroy() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  }
+
+  getPendingOrdersCount() {
+    this.ordersService.countPendingOrders().subscribe({
+      next: (count) => {
+        this.pendingOrdersCount.set(count);
+      },
+      error: (err) => {
+        console.error('Error fetching pending orders count', err);
+      }
+    });
+  }
 
   logout() {
     this.userService.logout();

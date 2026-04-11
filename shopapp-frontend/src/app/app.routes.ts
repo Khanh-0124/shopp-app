@@ -10,6 +10,7 @@ import { AdminProductFormComponent } from './admin/admin-product-form/admin-prod
 import { AdminCategoriesComponent } from './admin/admin-categories/admin-categories';
 import { AdminBannersComponent } from './admin/admin-banners/admin-banners';
 import { AdminOrdersComponent } from './admin/admin-orders/admin-orders';
+import { AdminOrderDetailComponent } from './admin/admin-order-detail/admin-order-detail';
 import { adminGuard } from './guards/admin.guard';
 import { OrderComponent } from './order/order';
 
@@ -32,7 +33,8 @@ export const routes: Routes = [
             { path: 'products/edit/:id', component: AdminProductFormComponent },
             { path: 'categories', component: AdminCategoriesComponent },
             { path: 'banners', component: AdminBannersComponent },
-            { path: 'orders', component: AdminOrdersComponent }
+            { path: 'orders', component: AdminOrdersComponent },
+            { path: 'orders/:id', component: AdminOrderDetailComponent }
         ]
     }
 ];

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { OrdersService } from '../../service/orders.service';
@@ -58,9 +58,12 @@ import { FormsModule } from '@angular/forms';
                   <span class="price-tag fw-bold">{{ order.total_money | currency:'VND':'symbol':'1.0-0' }}</span>
                 </td>
                 <td>
-                  <span class="status-badge" [ngClass]="getStatusClass(order.status)">
-                    {{ order.status }}
-                  </span>
+                  <select class="form-select form-select-sm rounded-pill shadow-sm" style="width: 120px; font-weight: bold; font-size: 0.8rem;"
+                          [ngClass]="getStatusClass(order.status)"
+                          (change)="updateStatus(order, $event)">
+                    <option value="pending" [selected]="order.status.toLowerCase() === 'pending'">PENDING</option>
+                    <option value="done" [selected]="order.status.toLowerCase() === 'done'">DONE</option>
+                  </select>
                 </td>
                 <td class="text-end pe-4">
                   <div class="action-btns d-inline-flex gap-2">
@@ -163,11 +166,12 @@ import { FormsModule } from '@angular/forms';
     .pagination-custom .page-link:hover { background: #e2e8f0; }
   `]
 })
-export class AdminOrdersComponent implements OnInit {
+export class AdminOrdersComponent implements OnInit, OnDestroy {
   orders = signal<any[]>([]);
   totalPages = signal<number>(0);
   currentPage = signal<number>(0);
   keyword = '';
+  private intervalId: any;
 
   private ordersService = inject(OrdersService);
   private router = inject(Router);
@@ -175,6 +179,16 @@ export class AdminOrdersComponent implements OnInit {
 
   ngOnInit() {
     this.getOrders();
+    // Tự động làm mới danh sách đơn hàng mỗi 30 giây
+    this.intervalId = setInterval(() => {
+      this.getOrders();
+    }, 30000);
+  }
+
+  ngOnDestroy() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
   }
 
   getOrders() {
@@ -204,17 +218,43 @@ export class AdminOrdersComponent implements OnInit {
   getStatusClass(status: string): string {
     switch (status.toLowerCase()) {
       case 'pending': return 'status-pending';
-      case 'processing': return 'status-processing';
-      case 'shipped': return 'status-shipped';
-      case 'delivered': return 'status-shipped';
-      case 'cancelled': return 'status-cancelled';
+      case 'done': return 'status-shipped'; // Reuse green style or create a new one
       default: return 'status-pending';
     }
   }
 
+  updateStatus(order: any, event: any) {
+    const newStatus = event.target.value;
+    
+    const orderData = {
+      user_id: order.user_id,
+      fullname: order.full_name,
+      email: order.email,
+      phone_number: order.phone_number,
+      address: order.address,
+      note: order.note,
+      total_money: order.total_money,
+      shipping_method: order.shipping_method,
+      shipping_address: order.shipping_address,
+      payment_method: order.payment_method,
+      status: newStatus
+    };
+    
+    this.ordersService.updateOrderStatus(order.id, orderData).subscribe({
+      next: (response) => {
+        this.toastService.success('Cập nhật trạng thái thành công');
+        this.getOrders(); // Refresh list
+      },
+      error: (err) => {
+        this.toastService.error('Lỗi khi cập nhật trạng thái');
+        // Revert visual selection by refreshing the list
+        this.getOrders();
+      }
+    });
+  }
+
   viewDetails(id: number) {
-    // Navigate to order details if implemented
-    this.toastService.info("Chức năng xem chi tiết đang phát triển");
+    this.router.navigate(['/admin/orders', id]);
   }
 
   deleteOrder(id: number) {
