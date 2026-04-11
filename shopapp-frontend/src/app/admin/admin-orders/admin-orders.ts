@@ -244,9 +244,9 @@ export class AdminOrdersComponent implements OnInit, OnDestroy {
       next: (response) => {
         this.toastService.success('Cập nhật trạng thái thành công');
         this.getOrders(); // Refresh list
+        this.ordersService.refreshPendingCount(); // Cập nhật badge Real-time
       },
-      error: (err) => {
-        this.toastService.error('Lỗi khi cập nhật trạng thái');
+      error: (err) => {        this.toastService.error('Lỗi khi cập nhật trạng thái');
         // Revert visual selection by refreshing the list
         this.getOrders();
       }

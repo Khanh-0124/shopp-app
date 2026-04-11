@@ -46,9 +46,9 @@ import { CommonModule } from '@angular/common';
                   <i class="fa-solid fa-receipt me-3 fs-5"></i>
                   <span>Đơn hàng</span>
                 </div>
-                @if (pendingOrdersCount() > 0) {
+                @if (ordersService.pendingOrdersCount() > 0) {
                   <span class="badge rounded-pill bg-danger" style="font-size: 10px; padding: 5px 8px;">
-                    {{ pendingOrdersCount() }}
+                    {{ ordersService.pendingOrdersCount() }}
                   </span>
                 }
               </a>
@@ -301,17 +301,16 @@ import { CommonModule } from '@angular/common';
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {
   private userService = inject(UserService);
-  private ordersService = inject(OrdersService);
+  protected ordersService = inject(OrdersService);
   private router = inject(Router);
 
-  pendingOrdersCount = signal<number>(0);
   private intervalId: any;
 
   ngOnInit() {
-    this.getPendingOrdersCount();
-    // Tự động cập nhật mỗi 30 giây để lấy đơn hàng mới từ user
+    this.ordersService.refreshPendingCount();
+    // Tự động cập nhật mỗi 30 giây để lấy đơn hàng mới từ khách hàng
     this.intervalId = setInterval(() => {
-      this.getPendingOrdersCount();
+      this.ordersService.refreshPendingCount();
     }, 30000);
   }
 
@@ -319,17 +318,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
-  }
-
-  getPendingOrdersCount() {
-    this.ordersService.countPendingOrders().subscribe({
-      next: (count) => {
-        this.pendingOrdersCount.set(count);
-      },
-      error: (err) => {
-        console.error('Error fetching pending orders count', err);
-      }
-    });
   }
 
   logout() {

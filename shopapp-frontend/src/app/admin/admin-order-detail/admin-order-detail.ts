@@ -213,9 +213,9 @@ export class AdminOrderDetailComponent implements OnInit {
         this.toastService.success('Cập nhật trạng thái thành công');
         this.order.set(response);
         this.selectedStatus = response.status.toLowerCase();
+        this.ordersService.refreshPendingCount(); // Cập nhật badge Real-time
       },
-      error: (err) => {
-        this.toastService.error('Lỗi khi cập nhật trạng thái: ' + (err.error || 'Lỗi hệ thống'));
+      error: (err) => {        this.toastService.error('Lỗi khi cập nhật trạng thái: ' + (err.error || 'Lỗi hệ thống'));
         // Trả lại trạng thái cũ nếu lỗi
         setTimeout(() => {
           this.selectedStatus = currentOrder.status.toLowerCase();
