@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -10,24 +10,41 @@ export class OrdersService {
   private http = inject(HttpClient);
   private apiBaseUrl = environment.apiBaseUrl;
 
+  private getHeaders(): HttpHeaders {
+    const token = localStorage.getItem('token');
+    return new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    });
+  }
+
   getAllOrders(keyword: string, page: number, limit: number): Observable<any> {
     const params = new HttpParams()
       .set('keyword', keyword)
       .set('page', page.toString())
       .set('limit', limit.toString());
     
-    return this.http.get(`${this.apiBaseUrl}/orders/get-orders-by-keyword`, { params });
+    return this.http.get(`${this.apiBaseUrl}/orders/get-orders-by-keyword`, { 
+      params,
+      headers: this.getHeaders()
+    });
   }
 
   getOrderDetails(orderId: number): Observable<any> {
-    return this.http.get(`${this.apiBaseUrl}/orders/${orderId}`);
+    return this.http.get(`${this.apiBaseUrl}/orders/${orderId}`, {
+      headers: this.getHeaders()
+    });
   }
 
   updateOrderStatus(orderId: number, orderData: any): Observable<any> {
-    return this.http.put(`${this.apiBaseUrl}/orders/${orderId}`, orderData);
+    return this.http.put(`${this.apiBaseUrl}/orders/${orderId}`, orderData, {
+      headers: this.getHeaders()
+    });
   }
 
   deleteOrder(orderId: number): Observable<any> {
-    return this.http.delete(`${this.apiBaseUrl}/orders/${orderId}`);
+    return this.http.delete(`${this.apiBaseUrl}/orders/${orderId}`, {
+      headers: this.getHeaders()
+    });
   }
 }

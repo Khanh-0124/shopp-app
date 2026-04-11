@@ -75,6 +75,8 @@ public class JwtTokenFilter extends OncePerRequestFilter{
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/categories", apiPrefix), "GET"),
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/banners", apiPrefix), "GET"),
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/roles", apiPrefix), "GET"),
+                new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/orders", apiPrefix), "GET"),
+                new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/orders", apiPrefix), "POST"),
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/users/login", apiPrefix), "POST"),
                 new java.util.AbstractMap.SimpleEntry<>(String.format("/%s/users/register", apiPrefix), "POST")
         );
